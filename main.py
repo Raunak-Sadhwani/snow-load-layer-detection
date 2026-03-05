@@ -680,14 +680,12 @@ mat_colors = ['#E3F2FD', '#90CAF9', '#42A5F5', '#1976D2', '#64B5F6', '#A1887F', 
 
 bars = axes[0].bar(materials, eps_vals, color=mat_colors, edgecolor='#333', linewidth=0.8, width=0.6)
 for bar, val in zip(bars, eps_vals):
-    label = f'{val:.1f}' if val < 15 else '~100+'
+    label = f'{val:.1f}' if val < 15 else '100+\u221E'
     axes[0].text(bar.get_x() + bar.get_width()/2, bar.get_height() + 0.3,
-                 label, ha='center', fontweight='bold', fontsize=9)
-axes[0].set_ylabel('Relative Permittivity (εᵣ)')
-axes[0].set_title('Dielectric Constants of Snow Layer Materials')
+                 label, ha='center', fontweight='bold', fontsize=9, color='black')
+axes[0].set_ylabel('Relative Permittivity (\u03B5\u1D63)')
+axes[0].set_title('Dielectric Constants of Snow Layer Materials', fontweight='bold')
 axes[0].grid(axis='y', alpha=0.3)
-axes[0].annotate('Metal εᵣ ≈ 100+\n(truncated)', xy=(6, 15), fontsize=8,
-                 ha='center', style='italic', color='grey')
 
 # 9b — Reflection coefficients at interfaces
 interfaces = ['Air→\nFresh', 'Fresh→\nCompact', 'Compact→\nWet', 'Wet→\nIce',
@@ -700,7 +698,7 @@ for bar, val in zip(bars, refl_pct):
     axes[1].text(bar.get_x() + bar.get_width()/2, bar.get_height() + 1,
                  f'{val:.1f}%', ha='center', fontweight='bold', fontsize=9)
 axes[1].set_ylabel('Reflection Coefficient (%)')
-axes[1].set_title('Fresnel Reflection at Layer Interfaces')
+axes[1].set_title('Fresnel Reflection at Layer Interfaces', fontweight='bold')
 axes[1].grid(axis='y', alpha=0.3)
 
 plt.tight_layout()
